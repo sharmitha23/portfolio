@@ -1,3 +1,62 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #0b0b0c;
+  --color-ink-2: #131315;
+  --color-ink-3: #1c1c1f;
+  --color-bone: #ece8df;
+  --color-ash: #8d8a84;
+  --color-line: #2a2a2e;
+  --color-ember: #ff5a2b;
+  --color-volt: #c6f24e;
+  --color-iris: #9db4ff;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html { background: var(--color-ink); color: var(--color-bone); scroll-behavior: smooth; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  section[id] { scroll-margin-top: 4rem; }
+  ::selection { background: var(--color-ember); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px; border-radius: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+}
+
+/* film grain over everything — adds tooth to flat black */
+.grain::after {
+  content: ''; position: fixed; inset: -50%; z-index: 60; pointer-events: none; opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain { 0%{transform:translate(0,0)} 33%{transform:translate(-3%,2%)} 66%{transform:translate(2%,-3%)} 100%{transform:translate(0,0)} }
+
+/* brushed-chrome text */
+.chrome {
+  background: linear-gradient(100deg, #6b6b70 0%, #f4f2ee 18%, #8a8a90 34%, #ffffff 48%, #5d5d62 62%, #d9d7d2 80%, #77777c 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 9s ease-in-out infinite alternate;
+}
+@keyframes sheen { to { background-position: 100% 0; } }
+
+.outline-text { -webkit-text-stroke: 1px rgba(236, 232, 223, 0.55); color: transparent; }
+
+.hairline { background: linear-gradient(90deg, transparent, var(--color-line) 12%, var(--color-line) 88%, transparent); height: 1px; }
+
+.marquee { animation: marquee 38s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* placeholder chip for TODO content */
+.todo {
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.02em; color: #ffb547;
+  border: 1px dashed rgba(255, 181, 71, 0.55); padding: 0.15rem 0.45rem; border-radius: 3px; display: inline-block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .has-cursor, .has-cursor * { cursor: none !important; }
+}
